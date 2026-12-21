@@ -337,6 +337,21 @@
   .abx .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
   .abx .consent{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:var(--ink-soft);margin:22px 0 26px}
   .abx .consent input{margin-top:3px}
+  .abx .consent a{color:var(--accent-bright)}
+  /* Ergänzt fürs Absenden: Fehler, Ladezustand, Danke-Karte */
+  .abx .err{display:block;color:#e8907f;font-size:.76rem;margin-top:6px;min-height:0}
+  .abx .err:empty{display:none}
+  .abx .field input.bad{border-color:#e8907f}
+  .abx .form-msg{margin-top:16px;font-size:.86rem;color:#e8907f}
+  .abx .btn[disabled]{opacity:.65;cursor:wait;transform:none}
+  .abx .form-done{text-align:center}
+  .abx .form-done .done-icon{
+    width:64px;height:64px;border-radius:50%;margin:0 auto 22px;
+    background:linear-gradient(135deg,var(--accent-bright),var(--accent-dark));color:#1a1306;
+    display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;
+  }
+  .abx .form-done h3{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;margin-bottom:10px;color:var(--ink)}
+  .abx .form-done p{color:var(--ink-soft)}
   .abx .form-card .btn{width:100%}
 
   .abx footer{padding:34px 0;text-align:center;color:var(--ink-soft);font-size:.85rem;background:#050506;border-top:1px solid rgba(212,175,106,.08)}
@@ -580,39 +595,58 @@
 <section class="final" id="termin">
   <div class="narrow center">
     <h2>Wenn du Klarheit willst, ist das dein nächster Schritt.</h2>
-    <p class="lead">Bewirb dich für die vertriebliche Standortbestimmung mit uns. Jede Anfrage wird individuell geprüft. Du erhältst im Anschluss zeitnah eine E-Mail von unserem Team und wir finden heraus, ob die vertriebliche Standortbestimmung für dich geeignet ist.</p>
+    <p class="lead">Bewirb dich für die vertriebliche Standortbestimmung mit uns. Jede Anfrage wird individuell geprüft. Du erhältst im Anschluss zeitnah einen Anruf aus dem Team und wir finden heraus, ob die vertriebliche Standortbestimmung für dich geeignet ist.</p>
 
-    <form class="form-card reveal" onsubmit="return false">
+    <!-- An das bestehende Elementor-Formular (post 459 / form 15c7774) angeschlossen.
+         Die Anfragen laufen über dieselben Aktionen wie auf der Live-Seite. -->
+    <form class="form-card reveal" id="abxForm" method="post" action="https://lp.abouelela.com/wp-admin/admin-ajax.php" novalidate>
+      <input type="hidden" name="action" value="elementor_pro_forms_send_form">
+      <input type="hidden" name="post_id" value="459">
+      <input type="hidden" name="form_id" value="15c7774">
+      <input type="hidden" name="queried_id" value="459">
+      <input type="hidden" name="referer_title" value="Vertriebliche Potenzialanalyse -">
       <div class="grid2">
         <div class="field">
-          <label>Vorname</label>
-          <input type="text" placeholder="Vorname" required>
+          <label for="f-vorname">Vorname</label>
+          <input id="f-vorname" type="text" name="form_fields[name]" placeholder="Vorname" autocomplete="given-name" required>
+          <small class="err" data-for="name"></small>
         </div>
         <div class="field">
-          <label>Nachname</label>
-          <input type="text" placeholder="Nachname" required>
+          <label for="f-nachname">Nachname</label>
+          <input id="f-nachname" type="text" name="form_fields[field_7540421]" placeholder="Nachname" autocomplete="family-name" required>
+          <small class="err" data-for="field_7540421"></small>
         </div>
       </div>
       <div class="field">
-        <label>E-Mail</label>
-        <input type="email" placeholder="E-Mail" required>
+        <label for="f-email">E-Mail</label>
+        <input id="f-email" type="email" name="form_fields[email]" placeholder="E-Mail" autocomplete="email" required>
+        <small class="err" data-for="email"></small>
       </div>
       <div class="grid2">
         <div class="field">
-          <label>Firmenname</label>
-          <input type="text" placeholder="Firmenname" required>
+          <label for="f-firma">Firmenname</label>
+          <input id="f-firma" type="text" name="form_fields[field_69e66b8]" placeholder="Firmenname" autocomplete="organization" required>
+          <small class="err" data-for="field_69e66b8"></small>
         </div>
         <div class="field">
-          <label>Telefon</label>
-          <input type="tel" placeholder="Telefon" required>
+          <label for="f-tel">Telefon</label>
+          <input id="f-tel" type="tel" name="form_fields[message]" placeholder="Telefon" autocomplete="tel" required pattern="[0-9\(\)#&amp;+*\-.\/ ]+" title="Nur Nummern oder Telefon-Zeichen (#, -, *, etc) werden akzeptiert.">
+          <small class="err" data-for="message"></small>
         </div>
       </div>
       <label class="consent">
-        <input type="checkbox" required>
-        Ich bin mit den Datenschutzbestimmungen einverstanden und möchte meine Kontaktdaten gespeichert wissen. Alles geprüft & DSGVO konform.
+        <input type="checkbox" name="form_fields[field_1af210d]" value="on" required>
+        <span>Ich bin damit einverstanden, dass meine Daten zwecks Kontaktaufnahme gespeichert und verarbeitet werden. Alles gemäß der <a href="https://abouelela.com/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span>
       </label>
-      <button type="submit" class="btn">Senden</button>
+      <small class="err" data-for="field_1af210d" style="margin:-14px 0 18px"></small>
+      <button type="submit" class="btn" id="abxSubmit">Senden</button>
+      <p class="form-msg" id="abxMsg" role="alert" hidden></p>
     </form>
+    <div class="form-card form-done" id="abxDone" hidden>
+      <div class="done-icon">✓</div>
+      <h3>Danke, deine Anfrage ist da.</h3>
+      <p>Wir prüfen sie individuell und melden uns zeitnah telefonisch bei dir.</p>
+    </div>
   </div>
 </section>
 
@@ -693,6 +727,86 @@
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
+
+  // ---------- Formular: an Elementor (lp.abouelela.com) senden ----------
+  var form = document.getElementById('abxForm');
+  var btn = document.getElementById('abxSubmit');
+  var msg = document.getElementById('abxMsg');
+  var done = document.getElementById('abxDone');
+  var ENDPOINT = form.getAttribute('action');
+  var sameOrigin = location.origin === new URL(ENDPOINT).origin;
+  var MSG_REQ = 'Dieses Feld ist erforderlich.';
+
+  function clearErrors(){
+    form.querySelectorAll('.err').forEach(function(e){e.textContent='';});
+    form.querySelectorAll('.bad').forEach(function(e){e.classList.remove('bad');});
+    msg.hidden = true; msg.textContent = '';
+  }
+  function showError(key, text){
+    var slot = form.querySelector('.err[data-for="'+key+'"]');
+    var input = form.querySelector('[name="form_fields['+key+']"]');
+    if(slot) slot.textContent = text;
+    if(input) input.classList.add('bad');
+  }
+  function fieldKey(input){ var m = input.name.match(/^form_fields\[(.+)\]$/); return m && m[1]; }
+  function validate(){
+    var first = null;
+    form.querySelectorAll('[name^="form_fields"]').forEach(function(input){
+      if(input.checkValidity()) return;
+      var text = input.validity.valueMissing ? MSG_REQ
+               : input.type === 'email' ? 'Bitte gib eine gültige E-Mail-Adresse ein.'
+               : input.title || MSG_REQ;
+      showError(fieldKey(input), text);
+      if(!first) first = input;
+    });
+    if(first) first.focus();
+    return !first;
+  }
+  function success(){
+    form.hidden = true; done.hidden = false;
+    done.classList.add('reveal','is-visible');
+    done.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  function fail(text){
+    msg.textContent = text || 'Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.';
+    msg.hidden = false;
+  }
+
+  form.addEventListener('input', function(e){
+    if(e.target.classList.contains('bad') && e.target.checkValidity()){
+      e.target.classList.remove('bad');
+      var slot = form.querySelector('.err[data-for="'+fieldKey(e.target)+'"]');
+      if(slot) slot.textContent = '';
+    }
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearErrors();
+    if(!validate()) return;
+    btn.disabled = true; btn.textContent = 'Wird gesendet …';
+    var data = new FormData(form);
+    // Elementor akzeptiert im Telefonfeld keine Leerzeichen
+    data.set('form_fields[message]', data.get('form_fields[message]').replace(/\s+/g,''));
+
+    // Auf lp.abouelela.com: echte Antwort lesen.
+    // Anderswo erlaubt der Server keine CORS-Antwort: Anfrage geht trotzdem raus,
+    // die Antwort bleibt aber unlesbar. Die Felder sind dann vorher schon geprüft.
+    var req = sameOrigin
+      ? fetch(ENDPOINT, {method:'POST', body:data, credentials:'same-origin'})
+          .then(function(r){ return r.json(); })
+          .then(function(res){
+            if(res && res.success){ success(); return; }
+            var errs = (res && res.data && res.data.errors) || {};
+            Object.keys(errs).forEach(function(k){ if(k && errs[k]) showError(k, errs[k]); });
+            fail(res && res.data && res.data.message);
+          })
+      : fetch(ENDPOINT, {method:'POST', body:data, mode:'no-cors'}).then(success);
+
+    req.catch(function(){ fail(); }).finally(function(){
+      btn.disabled = false; btn.textContent = 'Senden';
+    });
+  });
 })();
 </script>
 </body>
