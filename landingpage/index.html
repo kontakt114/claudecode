@@ -630,7 +630,7 @@
         </div>
         <div class="field">
           <label for="f-tel">Telefon</label>
-          <input id="f-tel" type="tel" name="form_fields[message]" placeholder="Telefon" autocomplete="tel" required pattern="[0-9\(\)#&amp;+*\-.\/ ]+" title="Nur Nummern oder Telefon-Zeichen (#, -, *, etc) werden akzeptiert.">
+          <input id="f-tel" type="text" inputmode="tel" name="form_fields[message]" placeholder="Telefon" autocomplete="tel" required>
           <small class="err" data-for="message"></small>
         </div>
       </div>
@@ -786,8 +786,6 @@
     if(!validate()) return;
     btn.disabled = true; btn.textContent = 'Wird gesendet …';
     var data = new FormData(form);
-    // Elementor akzeptiert im Telefonfeld keine Leerzeichen
-    data.set('form_fields[message]', data.get('form_fields[message]').replace(/\s+/g,''));
 
     // Auf lp.abouelela.com: echte Antwort lesen.
     // Anderswo erlaubt der Server keine CORS-Antwort: Anfrage geht trotzdem raus,
