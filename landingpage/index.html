@@ -762,7 +762,17 @@
     if(first) first.focus();
     return !first;
   }
-  function success(){
+  // Tracking: Elementor feuert nach erfolgreichem Absenden das jQuery-Event
+  // 'submit_success'. Dieses Formular ist eigener Code, also feuern wir es selbst.
+  // Das Snippet des Dienstleisters (jQuery(document).on('submit_success', …))
+  // zählt dann den Lead. Ohne jQuery: Lead direkt an Meta, falls der Pixel da ist.
+  function trackLead(res){
+    if(window.jQuery){ window.jQuery(form).trigger('submit_success', [res]); }
+    else if(typeof window.fbq === 'function'){ window.fbq('track', 'Lead'); }
+  }
+  function success(confirmed, res){
+    // Nur bestätigte Anfragen zählen. Ohne Serverantwort (fremde Domain) kein Lead-Event.
+    if(confirmed) trackLead(res);
     form.hidden = true; done.hidden = false;
     done.classList.add('reveal','is-visible');
     done.scrollIntoView({behavior:'smooth', block:'center'});
@@ -794,12 +804,12 @@
       ? fetch(ENDPOINT, {method:'POST', body:data, credentials:'same-origin'})
           .then(function(r){ return r.json(); })
           .then(function(res){
-            if(res && res.success){ success(); return; }
+            if(res && res.success){ success(true, res); return; }
             var errs = (res && res.data && res.data.errors) || {};
             Object.keys(errs).forEach(function(k){ if(k && errs[k]) showError(k, errs[k]); });
             fail(res && res.data && res.data.message);
           })
-      : fetch(ENDPOINT, {method:'POST', body:data, mode:'no-cors'}).then(success);
+      : fetch(ENDPOINT, {method:'POST', body:data, mode:'no-cors'}).then(function(){ success(false); });
 
     req.catch(function(){ fail(); }).finally(function(){
       btn.disabled = false; btn.textContent = 'Senden';
