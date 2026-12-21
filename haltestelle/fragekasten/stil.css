@@ -1,0 +1,97 @@
+/* Haltestelle – Fragekasten. Schrift: Atkinson Hyperlegible, lokal eingebunden wenn vorhanden, sonst Systemschrift. */
+:root {
+  --tinte: #1E2B2A;
+  --grund: #F4F3EE;
+  --gruen: #2E6B66;
+  --gruen-dunkel: #1F4C48;
+  --gelb: #E8B54A;
+  --grau: #55625F;
+  --text-ruhig: #3E4B49;
+  --laterne: #FBF3DF;
+  --rand: #C9D3D0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--tinte);
+  font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+a { color: var(--gruen); }
+a:hover { color: var(--gruen-dunkel); }
+
+.innen { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.schmal { max-width: 680px; }
+
+.krisenleiste { background: var(--tinte); color: var(--grund); font-size: 15px; }
+.krisenleiste .innen { padding-top: 10px; padding-bottom: 10px; }
+
+.kopf { padding-top: 32px; padding-bottom: 40px; }
+.marke { display: inline-flex; align-items: center; gap: 10px; color: var(--tinte); text-decoration: none; font-weight: 700; font-size: 23px; letter-spacing: -0.02em; }
+
+h1 { font-size: 40px; line-height: 1.15; margin: 0 0 16px; }
+.unterzeile { font-size: 19px; color: var(--text-ruhig); margin: 0 0 40px; }
+
+.notfall { background: var(--laterne); border-radius: 16px; padding: 24px 28px; margin: 0 0 40px; }
+.notfall h2 { font-size: 20px; margin: 0 0 8px; }
+.notfall p { margin: 0 0 8px; font-size: 17px; }
+.notfall ul { margin: 0; padding-left: 22px; font-size: 17px; }
+
+.formular { background: #FFFFFF; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 28px; }
+.feld { display: flex; flex-direction: column; gap: 8px; }
+.feld label { font-weight: 700; font-size: 18px; }
+.freiwillig { font-weight: 400; color: var(--grau); }
+.hinweis { margin: 0; font-size: 15px; color: var(--grau); }
+
+textarea, input[type="email"], input[type="text"] {
+  font: inherit;
+  color: var(--tinte);
+  background: #FFFFFF;
+  border: 2px solid var(--rand);
+  border-radius: 12px;
+  padding: 12px 14px;
+  width: 100%;
+}
+textarea { resize: vertical; min-height: 160px; }
+textarea:focus, input:focus { outline: 3px solid var(--gelb); outline-offset: 1px; border-color: var(--gruen); }
+
+.auswahl { flex-direction: row; align-items: flex-start; gap: 12px; }
+.auswahl input { width: 24px; height: 24px; margin: 2px 0 0; flex: none; accent-color: var(--gruen); }
+.auswahl label { font-weight: 400; font-size: 16px; }
+
+button {
+  align-self: flex-start;
+  font: inherit;
+  font-weight: 700;
+  min-height: 52px;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gruen);
+  color: #FFFFFF;
+  cursor: pointer;
+}
+button:hover { background: var(--gruen-dunkel); }
+button:focus-visible { outline: 3px solid var(--gelb); outline-offset: 3px; }
+
+/* Spam-Falle: für Menschen unsichtbar, Bots füllen sie aus */
+.falle { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.fuss { border-top: 1px solid #DADCD5; margin-top: 80px; }
+.fuss .innen { padding-top: 28px; padding-bottom: 40px; font-size: 15px; color: var(--text-ruhig); }
+.fuss p { margin: 0 0 6px; }
+
+.antwort { background: #FFFFFF; border-radius: 16px; padding: 32px; margin-bottom: 24px; }
+.antwort h1 { font-size: 34px; }
+
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  h1 { font-size: 32px; }
+  .formular, .antwort { padding: 22px; }
+  .notfall { padding: 20px; }
+}
